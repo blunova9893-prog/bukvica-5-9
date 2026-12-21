@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #F4EFE5;
+  --paper-deep: #EBE3D2;
+  --sheet: #FBF8F1;
+  --ink: #24201B;
+  --ink-soft: #5D554B;
+  --ink-faint: #8A8072;
+  --orange: #D4552D;
+  --orange-deep: #B33E1B;
+  --orange-soft: #F9E5DA;
+  --olive: #5E6B3C;
+  --olive-deep: #46522A;
+  --olive-soft: #E9ECDD;
+  --ochre: #D5A13A;
+  --rule-blue: rgba(116, 148, 174, 0.22);
+  --red-margin: rgba(212, 85, 45, 0.34);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle paper fibre texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-hand {
+  font-family: var(--font-hand), cursive;
+}
+
+.font-mono-note {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: rgba(212, 85, 45, 0.22);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.paper-card {
+  background-color: var(--sheet);
+  border: 1px solid rgba(36, 32, 27, 0.11);
+  box-shadow:
+    0 1px 1px rgba(36, 32, 27, 0.04),
+    0 14px 30px -22px rgba(36, 32, 27, 0.24);
+}
+
+.paper-card-hover {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.3s ease;
+}
+.paper-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 85, 45, 0.35);
+  box-shadow:
+    0 2px 2px rgba(36, 32, 27, 0.05),
+    0 24px 40px -24px rgba(36, 32, 27, 0.28);
+}
+
+/* Squared school notebook sheet with red margin line */
+.notebook-sheet {
+  background-color: #FCFAF3;
+  background-image:
+    linear-gradient(to right, var(--rule-blue) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-blue) 1px, transparent 1px);
+  background-size: 24px 24px;
+  position: relative;
+}
+.notebook-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 42px;
+  width: 2px;
+  background: var(--red-margin);
+  pointer-events: none;
+}
+
+/* Lined notebook for hero cover */
+.notebook-lined {
+  background-color: #FCFAF4;
+  background-image: linear-gradient(to bottom, transparent 25px, rgba(116, 148, 174, 0.32) 26px);
+  background-size: 100% 26px;
+}
+
+.washi-tape {
+  background: rgba(226, 187, 99, 0.62);
+  backdrop-filter: blur(1px);
+  box-shadow: 0 1px 3px rgba(36, 32, 27, 0.08);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: pointer;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-orange {
+  background: var(--orange);
+  color: #FFF9F2;
+  box-shadow: 0 3px 0 var(--orange-deep);
+}
+.btn-orange:hover:not(:disabled) {
+  background: #c64b26;
+  transform: translateY(-1px);
+}
+.btn-olive {
+  background: var(--olive);
+  color: #FBFBF4;
+  box-shadow: 0 3px 0 var(--olive-deep);
+}
+.btn-olive:hover:not(:disabled) {
+  background: #536033;
+  transform: translateY(-1px);
+}
+.btn-paper {
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1.5px solid rgba(36, 32, 27, 0.18);
+  box-shadow: 0 2px 0 rgba(36, 32, 27, 0.1);
+}
+.btn-paper:hover:not(:disabled) {
+  border-color: var(--orange);
+  background: #fffdf8;
+}
+
+/* Spring reveal for «Правило» panel */
+.spring-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.68s cubic-bezier(0.2, 1.36, 0.32, 1),
+    opacity 0.45s ease;
+}
+.spring-reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.spring-reveal > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@keyframes floatNotebook {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-13px) rotate(-1.4deg); }
+}
+.float-notebook {
+  animation: floatNotebook 7.5s ease-in-out infinite;
+}
+
+@keyframes pulseAccentRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 85, 45, 0.38); }
+  60% { box-shadow: 0 0 0 13px rgba(212, 85, 45, 0); }
+}
+.pulse-accent {
+  animation: pulseAccentRing 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes softShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.shake-soft {
+  animation: softShake 0.32s ease-in-out;
+}
+
+@keyframes drawStroke {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-stroke {
+  stroke-dasharray: 600;
+  animation: drawStroke 2.4s ease-out 0.3s both;
+}
+
+/* Methodology letters assembly */
+.assemble-word .assemble-letter {
+  display: inline-block;
+  transform: translate(var(--dx, 0px), var(--dy, 40px)) rotate(var(--dr, 20deg)) scale(1.15);
+  opacity: 0;
+  transition:
+    transform 0.95s cubic-bezier(0.19, 1.25, 0.32, 1),
+    opacity 0.55s ease-out;
+  transition-delay: var(--delay, 0ms);
+}
+.assemble-word[data-assembled="true"] .assemble-letter {
+  transform: translate(0px, 0px) rotate(0deg) scale(1);
+  opacity: 1;
+}
+
+/* Dashed pencil underline */
+.pencil-underline {
+  background-image: linear-gradient(90deg, var(--orange) 55%, transparent 0);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  background-position: bottom 2px left 0;
+  padding-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .assemble-word .assemble-letter {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
